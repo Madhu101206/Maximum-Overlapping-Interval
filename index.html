@@ -1,0 +1,534 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);background:linear-gradient(135deg,#eaf3de 0%,#e6f1fb 55%,#eeedfe 100%);min-height:100vh;}
+nav{height:64px;background:rgba(255,255,255,0.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1.5px solid rgba(99,153,34,0.25);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;position:sticky;top:0;z-index:999;}
+.brand{display:flex;align-items:center;gap:9px;}
+.brand-icon{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#639922,#185FA5);display:flex;align-items:center;justify-content:center;}
+.brand-name{font-size:15px;font-weight:500;color:#27500A;}
+.brand-sub{font-size:11px;color:#639922;margin-top:1px;}
+.nav-tabs{display:flex;gap:5px;}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 13px;border-radius:11px;cursor:pointer;border:1.5px solid rgba(99,153,34,0.3);background:rgba(255,255,255,0.7);transition:all .18s;min-width:70px;}
+.tab:hover{background:rgba(99,153,34,0.14);border-color:rgba(99,153,34,0.5);}
+.tab.on{background:rgba(99,153,34,0.22);border-color:rgba(99,153,34,0.6);}
+.tab-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+.tab-lbl{font-size:10px;font-weight:600;color:#27500A;white-space:nowrap;letter-spacing:0.01em;}
+
+.page{display:none;}.page.on{display:block;}
+.wrap{max-width:650px;margin:0 auto;padding:2rem 1.25rem 3rem;}
+.card{background:rgba(255,255,255,0.58);backdrop-filter:blur(8px);border:1px solid rgba(99,153,34,0.16);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem;}
+.card-b{background:rgba(230,241,251,0.55);border:1px solid rgba(21,95,165,0.18);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem;}
+.card-p{background:rgba(238,237,254,0.52);border:1px solid rgba(83,74,183,0.18);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1rem;}
+.slbl{font-size:10px;font-weight:500;color:#3B6D11;text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px;}
+.pg-title{font-size:22px;font-weight:500;color:#27500A;margin-bottom:4px;}
+.pg-sub{font-size:13px;color:#185FA5;margin-bottom:1.5rem;line-height:1.6;}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;}
+.bdg{background:rgba(99,153,34,0.14);color:#27500A;border:1px solid rgba(99,153,34,0.28);}
+.bdb{background:rgba(21,95,165,0.11);color:#0C447C;border:1px solid rgba(21,95,165,0.22);}
+.bdp{background:rgba(83,74,183,0.11);color:#3C3489;border:1px solid rgba(83,74,183,0.22);}
+
+/* ALL BUTTONS — unified, no dark hover */
+.btn-p{
+  background:linear-gradient(135deg,#639922,#185FA5);
+  border:none;border-radius:9px;padding:9px 22px;
+  font-size:13px;font-weight:500;color:#fff;
+  cursor:pointer;transition:opacity .15s;
+  display:inline-block;
+}
+.btn-p:hover{opacity:.82;}
+
+.btn-g{
+  background:rgba(99,153,34,0.13);
+  border:1.5px solid rgba(99,153,34,0.35);
+  border-radius:9px;padding:9px 22px;
+  font-size:13px;font-weight:500;color:#27500A;
+  cursor:pointer;transition:background .15s;
+  display:inline-block;
+}
+.btn-g:hover{background:rgba(99,153,34,0.24);}
+
+.btn-b{
+  background:rgba(21,95,165,0.11);
+  border:1.5px solid rgba(21,95,165,0.28);
+  
+  border-radius:9px;padding:9px 22px;
+  font-size:13px;font-weight:500;color:#0C447C;
+  cursor:pointer;transition:background .15s;
+  display:inline-block;
+}
+.btn-b:hover{background:rgba(21,95,165,0.22);}
+
+.btn-r{
+  background:rgba(162,45,45,0.08);
+  border:1.5px solid rgba(162,45,45,0.25);
+  border-radius:9px;padding:9px 14px;
+  font-size:13px;font-weight:500;color:#791F1F;
+  cursor:pointer;transition:background .15s;
+  display:inline-block;
+}
+.btn-r:hover{background:rgba(162,45,45,0.18);}
+
+.btn-s{
+  background:rgba(83,74,183,0.11);
+  border:1.5px solid rgba(83,74,183,0.3);
+  border-radius:9px;padding:9px 18px;
+  font-size:13px;font-weight:500;color:#3C3489;
+  cursor:pointer;transition:background .15s;
+  display:inline-block;
+}
+.btn-s:hover{background:rgba(83,74,183,0.22);}
+
+.irow{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+input[type=number]{background:rgba(255,255,255,0.75);border:1px solid rgba(99,153,34,0.26);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--color-text-primary,#111);width:82px;outline:none;}
+input[type=number]:focus{border-color:#639922;box-shadow:0 0 0 2px rgba(99,153,34,.12);}
+.met{background:rgba(255,255,255,0.6);border:1px solid rgba(99,153,34,0.14);border-radius:10px;padding:12px 10px;text-align:center;}
+.mv{font-size:22px;font-weight:500;color:#185FA5;}.ml{font-size:11px;color:#888780;margin-top:3px;}
+.ev-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;margin-bottom:5px;font-size:12px;border:1px solid transparent;transition:all .25s;}
+.ev-open{background:rgba(99,153,34,0.1);border-color:rgba(99,153,34,0.22);}
+.ev-close{background:rgba(162,45,45,0.08);border-color:rgba(162,45,45,0.18);}
+.ev-cur{outline:2px solid #639922;background:rgba(99,153,34,0.22)!important;transform:translateX(3px);}
+.ctr{font-size:40px;font-weight:500;text-align:center;padding:14px;border-radius:12px;border:1px solid rgba(99,153,34,0.2);background:rgba(99,153,34,0.07);transition:all .25s;color:#27500A;}
+.ctr-max{background:rgba(21,95,165,0.08);border-color:rgba(21,95,165,0.2);color:#0C447C;}
+.ctr-bump{background:rgba(99,153,34,0.25)!important;}
+.code{background:rgba(30,30,28,.93);border-radius:11px;padding:1.1rem 1.3rem;font-family:var(--font-mono,monospace);font-size:12px;line-height:1.9;overflow-x:auto;color:#C0DD97;}
+.kw{color:#AFA9EC;}.fn{color:#5DCAA5;}.cm{color:#888780;}.nu{color:#FAC775;}
+.trow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(99,153,34,.1);font-size:12px;color:#5F5E5A;}
+.trow:last-child{border-bottom:none;}
+.prog-wrap{height:6px;background:rgba(99,153,34,.12);border-radius:4px;margin-top:10px;overflow:hidden;}
+.prog{height:100%;background:linear-gradient(90deg,#639922,#185FA5);border-radius:4px;transition:width .35s;}
+</style>
+
+<nav>
+  <div class="brand">
+    <div class="brand-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="2" y="3" width="14" height="3" rx="1.5" fill="white"/>
+        <rect x="2" y="8.5" width="10" height="3" rx="1.5" fill="rgba(255,255,255,.75)"/>
+        <rect x="2" y="14" width="12" height="3" rx="1.5" fill="rgba(255,255,255,.55)"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">IntervalMax</div>
+      <div class="brand-sub">Presorting · O(n log n)</div>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <div class="tab on" onclick="go('home')">
+      <div class="tab-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M3 10.5L11 3L19 10.5" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 9V18H9V13H13V18H17V9" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(99,153,34,0.18)"/>
+        </svg>
+      </div>
+      <span class="tab-lbl">Home</span>
+    </div>
+    <div class="tab" onclick="go('input')">
+      <div class="tab-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="3" y="2" width="16" height="18" rx="2.5" fill="rgba(99,153,34,0.15)" stroke="#1a6b0a" stroke-width="2"/>
+          <line x1="7" y1="8" x2="15" y2="8" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="7" y1="12" x2="12" y2="12" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="15" y1="15" x2="15" y2="19" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="13" y1="17" x2="17" y2="17" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="tab-lbl">Input</span>
+    </div>
+    <div class="tab" onclick="go('animate')">
+      <div class="tab-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <circle cx="11" cy="11" r="9" fill="rgba(99,153,34,0.15)" stroke="#1a6b0a" stroke-width="2"/>
+          <polygon points="9,7 17,11 9,15" fill="#1a6b0a"/>
+        </svg>
+      </div>
+      <span class="tab-lbl">Animate</span>
+    </div>
+    <div class="tab" onclick="go('timeline')">
+      <div class="tab-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <line x1="2" y1="11" x2="20" y2="11" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+          <rect x="3" y="5" width="6" height="4" rx="1.5" fill="#1a6b0a"/>
+          <rect x="6" y="12" width="8" height="4" rx="1.5" fill="rgba(21,95,165,0.7)"/>
+          <rect x="11" y="5" width="5" height="4" rx="1.5" fill="rgba(83,74,183,0.7)"/>
+          <line x1="20" y1="9" x2="20" y2="13" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="18,8.5 22,11 18,13.5" fill="#1a6b0a"/>
+        </svg>
+      </div>
+      <span class="tab-lbl">Timeline</span>
+    </div>
+    <div class="tab" onclick="go('algo')">
+      <div class="tab-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="2" width="18" height="18" rx="3" fill="rgba(99,153,34,0.12)" stroke="#1a6b0a" stroke-width="2"/>
+          <line x1="6" y1="7" x2="10" y2="7" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="6" y1="11" x2="16" y2="11" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+          <line x1="6" y1="15" x2="13" y2="15" stroke="#1a6b0a" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="15" cy="7" r="2.5" fill="#1a6b0a"/>
+        </svg>
+      </div>
+      <span class="tab-lbl">Algorithm</span>
+    </div>
+    <div class="tab" onclick="go('complexity')">
+      <div class="tab-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="13" width="4" height="7" rx="1.2" fill="#1a6b0a"/>
+          <rect x="9" y="8" width="4" height="12" rx="1.2" fill="rgba(21,95,165,0.8)"/>
+          <rect x="16" y="3" width="4" height="17" rx="1.2" fill="rgba(83,74,183,0.8)"/>
+          <line x1="1" y1="21" x2="21" y2="21" stroke="#1a6b0a" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="tab-lbl">Complexity</span>
+    </div>
+  </div>
+</nav>
+
+<div id="p-home" class="page on">
+  <div class="wrap">
+    <div style="text-align:center;padding:2rem 0 1.75rem;">
+      <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="badge bdg">Presorting</span><span class="badge bdb">O(n log n)</span><span class="badge bdp">Event Sweep</span>
+      </div>
+      <div style="font-size:30px;font-weight:500;color:#27500A;line-height:1.2;margin-bottom:.75rem;">Maximum Interval<br>Overlap Finder</div>
+      <p style="font-size:13px;color:#185FA5;max-width:420px;margin:0 auto;line-height:1.7;">Given n open intervals on the real line, find the maximum number that share a common point — faster than quadratic.</p>
+    </div>
+    <div class="card" style="padding:1.5rem;margin-bottom:1rem;">
+      <div class="slbl">Example — from your problem</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+        <code style="font-size:13px;background:rgba(99,153,34,0.12);border:1px solid rgba(99,153,34,0.25);border-radius:7px;padding:4px 11px;color:#27500A;">(1, 4)</code>
+        <code style="font-size:13px;background:rgba(21,95,165,0.1);border:1px solid rgba(21,95,165,0.2);border-radius:7px;padding:4px 11px;color:#0C447C;">(0, 3)</code>
+        <code style="font-size:13px;background:rgba(83,74,183,0.1);border:1px solid rgba(83,74,183,0.2);border-radius:7px;padding:4px 11px;color:#3C3489;">(-1.5, 2)</code>
+        <code style="font-size:13px;background:rgba(186,117,23,0.1);border:1px solid rgba(186,117,23,0.2);border-radius:7px;padding:4px 11px;color:#633806;">(3.6, 5)</code>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="font-size:56px;font-weight:500;color:#27500A;line-height:1;">3</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:#3B6D11;">maximum overlapping intervals</div>
+          <div style="font-size:12px;color:#639922;margin-top:3px;">(1,4) · (0,3) · (-1.5,2) all share a point near x = 1.5</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1.25rem;">
+      <div class="met"><div class="mv">O(n log n)</div><div class="ml">time</div></div>
+      <div class="met"><div class="mv">O(n)</div><div class="ml">space</div></div>
+      <div class="met"><div class="mv">2-pass</div><div class="ml">sort + sweep</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.25rem;">
+      <div class="card" style="cursor:pointer;padding:1.1rem;" onclick="loadExample();runAll();go('animate')">
+        <div style="font-size:13px;font-weight:500;color:#27500A;margin-bottom:3px;">Run animation</div>
+        <div style="font-size:11px;color:#639922;">Watch the sweep live</div>
+      </div>
+      <div class="card" style="cursor:pointer;padding:1.1rem;" onclick="loadExample();runAll();go('timeline')">
+        <div style="font-size:13px;font-weight:500;color:#0C447C;margin-bottom:3px;">See timeline</div>
+        <div style="font-size:11px;color:#185FA5;">Number-line diagram</div>
+      </div>
+    </div>
+    <div style="text-align:center;"><button class="btn-p" onclick="loadExample();runAll();go('input')">Get started</button></div>
+  </div>
+</div>
+
+<div id="p-input" class="page">
+  <div class="wrap">
+    <div class="pg-title">Input Intervals</div>
+    <div class="pg-sub">Add open intervals (a, b) where a &lt; b. Changes apply everywhere.</div>
+    <div class="card">
+      <div class="slbl">Your intervals</div>
+      <div id="ilist"></div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn-g" style="padding:7px 14px;font-size:12px;" onclick="addRow()">+ Add row</button>
+        <button class="btn-b" style="padding:7px 14px;font-size:12px;" onclick="loadExample()">Load example</button>
+        <button class="btn-r" style="padding:7px 12px;font-size:12px;" onclick="clearAll()">Clear</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <button class="btn-p" onclick="runAll();go('animate')">Run &amp; Animate</button>
+      <button class="btn-g" onclick="runAll();go('timeline')">See Timeline</button>
+    </div>
+    <div id="input-result" style="margin-top:1rem;display:none;">
+      <div class="card-b" style="padding:1rem;">
+        <div style="font-size:12px;color:#0C447C;margin-bottom:4px;">Result</div>
+        <div style="display:flex;gap:20px;align-items:center;">
+          <div><div style="font-size:32px;font-weight:500;color:#27500A;" id="ir-num">0</div><div style="font-size:11px;color:#639922;">max overlap</div></div>
+          <div><div style="font-size:16px;font-weight:500;color:#185FA5;" id="ir-pt">—</div><div style="font-size:11px;color:#888780;">common point</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="p-animate" class="page">
+  <div class="wrap">
+    <div class="pg-title">Step-by-Step Animation</div>
+    <div class="pg-sub">Step through the event sweep. Watch the active counter rise and fall.</div>
+    <div id="an-empty" class="card-b" style="padding:1rem;">
+      <span style="font-size:13px;color:#0C447C;">No data. </span>
+      <span style="font-size:13px;color:#185FA5;cursor:pointer;text-decoration:underline;" onclick="loadExample();runAll();renderAnim()">Load example</span>
+      <span style="font-size:13px;color:#0C447C;"> or go to </span>
+      <span style="font-size:13px;color:#185FA5;cursor:pointer;text-decoration:underline;" onclick="go('input')">Input</span>
+    </div>
+    <div id="an-body" style="display:none;">
+      <div style="display:grid;grid-template-columns:1fr 130px;gap:10px;margin-bottom:1rem;">
+        <div class="card" style="padding:1rem;">
+          <div class="slbl">Sorted events</div>
+          <div id="ev-list" style="max-height:250px;overflow-y:auto;padding-right:2px;"></div>
+          <div class="prog-wrap"><div class="prog" id="an-prog" style="width:0%"></div></div>
+          <div style="font-size:10px;color:#888780;margin-top:5px;" id="an-lbl">0 / 0</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div><div style="font-size:10px;color:#888780;margin-bottom:4px;text-align:center;">active</div><div class="ctr" id="an-cur">0</div></div>
+          <div><div style="font-size:10px;color:#888780;margin-bottom:4px;text-align:center;">max</div><div class="ctr ctr-max" id="an-max">0</div></div>
+          <div id="an-star" style="font-size:11px;font-weight:500;color:#27500A;text-align:center;min-height:16px;"></div>
+        </div>
+      </div>
+      <div class="card" style="padding:.9rem 1.1rem;margin-bottom:.9rem;">
+        <div class="slbl">Current event</div>
+        <div id="an-explain" style="font-size:13px;color:#27500A;min-height:36px;line-height:1.65;"></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;">
+        <button class="btn-r" onclick="anReset()">Reset</button>
+        <button class="btn-s" onclick="anStep(-1)">&#8592; Prev</button>
+        <button class="btn-s" onclick="anStep(1)">Next &#8594;</button>
+        <button class="btn-p" onclick="anAuto()" id="an-auto-btn">&#9654; Auto</button>
+        <button class="btn-b" onclick="anFull()">Skip to end</button>
+      </div>
+      <div class="card" style="padding:1rem;">
+        <div class="slbl">Full trace</div>
+        <div id="an-trace" style="max-height:180px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="p-timeline" class="page">
+  <div class="wrap">
+    <div class="pg-title">Timeline Visualizer</div>
+    <div class="pg-sub">Intervals on the number line. Highlighted = maximum overlap group.</div>
+    <div id="tl-empty" class="card-b" style="padding:1rem;display:block;">
+      <span style="font-size:13px;color:#185FA5;cursor:pointer;text-decoration:underline;" onclick="loadExample();runAll();renderTimeline()">Load example to see timeline</span>
+    </div>
+    <div id="tl-body" style="display:none;">
+      <div class="card" style="padding:1.1rem;"><div class="slbl">Number line</div><div id="tl-svg"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1rem;">
+        <div class="met"><div class="mv" id="tl-n">0</div><div class="ml">intervals</div></div>
+        <div class="met"><div class="mv" id="tl-max" style="color:#27500A;">0</div><div class="ml">max overlap</div></div>
+        <div class="met"><div class="mv" id="tl-pt" style="font-size:15px;">—</div><div class="ml">common point</div></div>
+      </div>
+      <div class="card" style="padding:1rem;"><div class="slbl">Max overlap group</div><div id="tl-grp" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="p-algo" class="page">
+  <div class="wrap">
+    <div class="pg-title">Algorithm Explained</div>
+    <div class="pg-sub">The presorting event-sweep approach — 3 steps, O(n log n).</div>
+    <div style="display:flex;flex-direction:column;gap:.85rem;margin-bottom:1rem;">
+      <div class="card" style="padding:1.1rem 1.4rem;">
+        <div style="display:flex;gap:12px;">
+          <div style="min-width:28px;height:28px;border-radius:50%;background:rgba(99,153,34,0.15);border:1px solid rgba(99,153,34,0.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#27500A;flex-shrink:0;">1</div>
+          <div><div style="font-size:14px;font-weight:500;color:#27500A;margin-bottom:4px;">Create endpoint events</div><div style="font-size:12px;color:#5F5E5A;line-height:1.65;">For each interval (a, b), emit <code style="background:rgba(99,153,34,.1);padding:1px 5px;border-radius:4px;color:#27500A;">(a, +1)</code> when it opens and <code style="background:rgba(162,45,45,.09);padding:1px 5px;border-radius:4px;color:#791F1F;">(b, −1)</code> when it closes. n intervals → 2n events.</div></div>
+        </div>
+      </div>
+      <div class="card-b" style="padding:1.1rem 1.4rem;">
+        <div style="display:flex;gap:12px;">
+          <div style="min-width:28px;height:28px;border-radius:50%;background:rgba(21,95,165,0.13);border:1px solid rgba(21,95,165,0.26);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#0C447C;flex-shrink:0;">2</div>
+          <div><div style="font-size:14px;font-weight:500;color:#0C447C;margin-bottom:4px;">Sort events by coordinate</div><div style="font-size:12px;color:#5F5E5A;line-height:1.65;">Sort 2n events ascending by x. Tie-break: close (−1) before open (+1) at the same x — because intervals are open, so endpoints are excluded. This is the O(n log n) step.</div></div>
+        </div>
+      </div>
+      <div class="card-p" style="padding:1.1rem 1.4rem;">
+        <div style="display:flex;gap:12px;">
+          <div style="min-width:28px;height:28px;border-radius:50%;background:rgba(83,74,183,0.12);border:1px solid rgba(83,74,183,0.26);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#3C3489;flex-shrink:0;">3</div>
+          <div><div style="font-size:14px;font-weight:500;color:#3C3489;margin-bottom:4px;">Linear sweep — track maximum</div><div style="font-size:12px;color:#5F5E5A;line-height:1.65;">Walk through sorted events. Keep a running counter — +1 for open, −1 for close. Record the peak value. That peak is the answer. One O(n) pass.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:1.25rem 1.5rem;margin-bottom:1rem;">
+      <div class="slbl">JavaScript</div>
+      <div class="code"><span class="kw">function</span> <span class="fn">maxOverlap</span>(intervals) {
+  <span class="kw">const</span> events = [];
+  <span class="kw">for</span> (<span class="kw">const</span> [a, b] <span class="kw">of</span> intervals) {
+    events.push([a, <span class="nu">+1</span>]);   <span class="cm">// interval opens at a</span>
+    events.push([b, <span class="nu">-1</span>]);   <span class="cm">// interval closes at b</span>
+  }
+  events.sort((p,q) => p[<span class="nu">0</span>]!==q[<span class="nu">0</span>] ? p[<span class="nu">0</span>]-q[<span class="nu">0</span>] : p[<span class="nu">1</span>]-q[<span class="nu">1</span>]);
+  <span class="kw">let</span> max=<span class="nu">0</span>, cur=<span class="nu">0</span>;
+  <span class="kw">for</span> (<span class="kw">const</span> [, delta] <span class="kw">of</span> events) {
+    cur += delta;
+    <span class="kw">if</span> (cur > max) max = cur;
+  }
+  <span class="kw">return</span> max;
+}</div>
+    </div>
+    <div class="card" style="padding:1.1rem 1.4rem;">
+      <div class="slbl">Why it is correct</div>
+      <p style="font-size:12px;color:#5F5E5A;line-height:1.7;">The counter at any sweep position x equals the exact number of intervals containing x. Because it only changes at endpoints, visiting every endpoint is sufficient to capture every possible overlap count. The running maximum is the global answer.</p>
+    </div>
+  </div>
+</div>
+
+<div id="p-complexity" class="page">
+  <div class="wrap">
+    <div class="pg-title">Complexity Analysis</div>
+    <div class="pg-sub">O(n log n) vs O(n²) — cost breakdown and growth comparison.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;">
+      <div class="card" style="padding:1.1rem;border:2px solid rgba(99,153,34,0.35);">
+        <span class="badge bdg" style="margin-bottom:8px;display:inline-block;">Our approach</span>
+        <div style="font-size:26px;font-weight:500;color:#27500A;">O(n log n)</div>
+        <div style="font-size:11px;color:#639922;margin:3px 0 10px;">presorting + sweep</div>
+        <div style="font-size:11px;color:#5F5E5A;line-height:1.8;">Sort 2n events: O(n log n)<br>Sweep pass: O(n)<br>Space: O(n)</div>
+      </div>
+      <div class="card" style="padding:1.1rem;opacity:.72;">
+        <span class="badge bdp" style="margin-bottom:8px;display:inline-block;">Brute force</span>
+        <div style="font-size:26px;font-weight:500;color:#3C3489;">O(n²)</div>
+        <div style="font-size:11px;color:#534AB7;margin:3px 0 10px;">check all pairs</div>
+        <div style="font-size:11px;color:#5F5E5A;line-height:1.8;">All interval pairs: O(n²)<br>No sort needed<br>Space: O(1)</div>
+      </div>
+    </div>
+    <div class="card" style="padding:1.25rem;margin-bottom:1rem;">
+      <div class="slbl">Operations growth chart</div>
+      <div style="display:flex;gap:16px;margin-bottom:10px;">
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#5F5E5A;"><span style="width:22px;height:3px;background:#639922;display:inline-block;border-radius:2px;"></span>O(n log n)</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:11px;color:#5F5E5A;"><span style="width:22px;height:3px;background:#534AB7;display:inline-block;border-radius:2px;"></span>O(n²)</span>
+      </div>
+      <div style="position:relative;height:220px;">
+        <canvas id="cx-chart" role="img" aria-label="Line chart comparing O(n log n) and O(n squared)">O(n log n) grows far slower than O(n squared).</canvas>
+      </div>
+    </div>
+    <div class="card" style="padding:1.1rem 1.4rem;margin-bottom:1rem;">
+      <div class="slbl">Operations at n = 1000</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:#27500A;font-weight:500;">O(n log n)</span><span style="color:#27500A;font-family:var(--font-mono,monospace);">≈ 10,000</span></div>
+          <div style="height:12px;background:rgba(99,153,34,.12);border-radius:6px;overflow:hidden;"><div style="width:1%;height:100%;background:#639922;border-radius:6px;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:#3C3489;font-weight:500;">O(n²)</span><span style="color:#3C3489;font-family:var(--font-mono,monospace);">= 1,000,000</span></div>
+          <div style="height:12px;background:rgba(83,74,183,.1);border-radius:6px;overflow:hidden;"><div style="width:100%;height:100%;background:#534AB7;border-radius:6px;"></div></div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#888780;margin-top:8px;">Presorting uses 100× fewer operations at n=1000</div>
+    </div>
+    <div class="card-b" style="padding:1.1rem 1.4rem;">
+      <div class="slbl" style="color:#0C447C;">Lower bound</div>
+      <p style="font-size:12px;color:#5F5E5A;line-height:1.7;">O(n log n) is optimal in the comparison model. We must read all n intervals (Ω(n)) and a comparison sort is inherently Ω(n log n), so no comparison-based algorithm can do better without extra constraints on the values.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const PAGES=['home','input','animate','timeline','algo','complexity'];
+const IC=[['rgba(99,153,34,.72)','#27500A'],['rgba(21,95,165,.68)','#0C447C'],['rgba(83,74,183,.68)','#3C3489'],['rgba(216,90,48,.68)','#712B13'],['rgba(212,83,126,.68)','#72243E'],['rgba(239,159,39,.68)','#633806'],['rgba(29,158,117,.68)','#085041']];
+let INTS=[],EVTS=[],RES={max:0,bestPt:null,bestActive:[],trace:[]};
+let aidx=0,autoT=null,cxBuilt=false,rowN=0;
+function go(id){
+  PAGES.forEach(p=>{document.getElementById('p-'+p).classList.toggle('on',p===id);});
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',PAGES[i]===id));
+  if(id==='animate')renderAnim();
+  if(id==='timeline')renderTimeline();
+  if(id==='complexity')buildChart();
+}
+function addRow(a='',b=''){
+  rowN++;const id='r'+rowN;const d=document.createElement('div');d.className='irow';d.id=id;
+  d.innerHTML=`<span style="font-size:12px;color:#888780;">(</span><input type="number" step="any" placeholder="a" value="${a}"><span style="font-size:12px;color:#888780;">,</span><input type="number" step="any" placeholder="b" value="${b}"><span style="font-size:12px;color:#888780;">)</span><button class="btn-r" style="padding:6px 10px;font-size:12px;" onclick="document.getElementById('${id}').remove()">✕</button>`;
+  document.getElementById('ilist').appendChild(d);
+}
+function loadExample(){document.getElementById('ilist').innerHTML='';rowN=0;[[1,4],[0,3],[-1.5,2],[3.6,5]].forEach(([a,b])=>addRow(a,b));}
+function clearAll(){document.getElementById('ilist').innerHTML='';rowN=0;INTS=[];RES={max:0,bestPt:null,bestActive:[],trace:[]};}
+function getInts(){
+  const rs=document.getElementById('ilist').querySelectorAll('.irow'),out=[];
+  rs.forEach(r=>{const ins=r.querySelectorAll('input');const a=parseFloat(ins[0].value),b=parseFloat(ins[1].value);if(!isNaN(a)&&!isNaN(b)&&a<b)out.push([a,b]);});
+  return out;
+}
+function runAll(){
+  INTS=getInts();if(!INTS.length)return;
+  const ev=[];INTS.forEach(([a,b],i)=>{ev.push([a,1,i]);ev.push([b,-1,i]);});
+  ev.sort((x,y)=>x[0]!==y[0]?x[0]-y[0]:x[1]-y[1]);EVTS=ev;
+  let max=0,cur=0,bestPt=null,bestActive=[],active=new Set(),trace=[];
+  for(const[pt,tp,idx]of ev){
+    if(tp===1){cur++;active.add(idx);}else{cur--;active.delete(idx);}
+    const m=Math.max(max,cur);trace.push({pt,tp,idx,cur,max:m,active:[...active]});
+    if(tp===1&&cur>max){max=cur;bestPt=pt+0.00001;bestActive=[...active];}
+  }
+  RES={max,bestPt,bestActive,trace};
+  document.getElementById('ir-num').textContent=max;
+  document.getElementById('ir-pt').textContent=bestPt!==null?'x ≈ '+parseFloat(bestPt.toFixed(3)):'—';
+  document.getElementById('input-result').style.display='block';
+  aidx=0;
+}
+function renderAnim(){
+  if(!INTS.length){document.getElementById('an-empty').style.display='block';document.getElementById('an-body').style.display='none';return;}
+  document.getElementById('an-empty').style.display='none';document.getElementById('an-body').style.display='block';
+  const el=document.getElementById('ev-list');el.innerHTML='';
+  EVTS.forEach(([pt,tp,idx],i)=>{
+    const int=INTS[idx];const d=document.createElement('div');d.className='ev-item '+(tp===1?'ev-open':'ev-close');d.id='ev'+i;
+    const[fill,tc]=IC[idx%IC.length];
+    d.innerHTML=`<span style="font-size:10px;color:#888780;min-width:16px;">${i+1}.</span><span style="width:8px;height:8px;border-radius:50%;background:${fill};flex-shrink:0;"></span><span style="font-weight:500;color:${tp===1?'#27500A':'#791F1F'};">${tp===1?'↘ open':'↗ close'}</span><span style="font-family:var(--font-mono,monospace);font-size:11px;color:#185FA5;">x=${parseFloat(pt.toFixed(3))}</span><span style="font-size:11px;color:#888780;">(${int[0]},${int[1]})</span>`;
+    el.appendChild(d);
+  });
+  const tl=document.getElementById('an-trace');tl.innerHTML='';
+  RES.trace.forEach((t,i)=>{
+    const int=INTS[t.idx];const d=document.createElement('div');d.className='trow';d.id='tr'+i;
+    d.innerHTML=`<span style="color:${t.tp===1?'#27500A':'#791F1F'}">${t.tp===1?'↘':'↗'}</span><span style="font-family:var(--font-mono,monospace);font-size:11px;color:#185FA5;">x=${parseFloat(t.pt.toFixed(3))}</span><span style="font-size:11px;color:#5F5E5A;">${t.tp===1?'open':'close'} (${int[0]},${int[1]})</span><span style="color:#27500A;font-weight:500;">active=${t.cur}</span><span style="color:#0C447C;font-size:11px;">max=${t.max}</span>`;
+    tl.appendChild(d);
+  });
+  setStep(0);
+}
+function setStep(i){
+  aidx=Math.max(0,Math.min(i,EVTS.length));
+  const tot=EVTS.length;
+  document.getElementById('an-prog').style.width=(tot?Math.round(aidx/tot*100):0)+'%';
+  document.getElementById('an-lbl').textContent=`${aidx} / ${tot}`;
+  document.querySelectorAll('.ev-item').forEach((el,k)=>{el.classList.remove('ev-cur');el.style.opacity=k<aidx?'.4':'1';});
+  if(aidx>0){const cur=document.getElementById('ev'+(aidx-1));cur.classList.add('ev-cur');cur.style.opacity='1';cur.scrollIntoView({block:'nearest'});}
+  const t=aidx>0?RES.trace[aidx-1]:null;
+  const cv=t?t.cur:0,mv=t?t.max:0;
+  document.getElementById('an-cur').textContent=cv;
+  document.getElementById('an-max').textContent=mv;
+  const cb=document.getElementById('an-cur');cb.classList.add('ctr-bump');setTimeout(()=>cb.classList.remove('ctr-bump'),280);
+  document.getElementById('an-star').textContent=mv===RES.max&&aidx>0?'★ Maximum!':'';
+  if(t){
+    const int=INTS[t.idx];
+    document.getElementById('an-explain').innerHTML=`Interval <code style="background:rgba(99,153,34,.1);padding:1px 6px;border-radius:4px;color:#27500A;">(${int[0]}, ${int[1]})</code> <strong>${t.tp===1?'opens':'closes'}</strong> at x = <code style="color:#185FA5;">${parseFloat(t.pt.toFixed(4))}</code> → active = <span style="color:#27500A;font-weight:500;">${t.cur}</span>, max = <span style="color:#0C447C;font-weight:500;">${t.max}</span>${t.tp===1&&t.cur===RES.max?' <span style="color:#27500A;">★ new maximum!</span>':''}`;
+  } else {
+    document.getElementById('an-explain').textContent='Press Next to begin the sweep.';
+  }
+  document.querySelectorAll('[id^=tr]').forEach(el=>el.style.background='');
+  if(aidx>0){const tr=document.getElementById('tr'+(aidx-1));if(tr){tr.style.background='rgba(99,153,34,.1)';tr.scrollIntoView({block:'nearest'});}}
+}
+function anStep(d){setStep(aidx+d);}
+function anReset(){if(autoT){clearInterval(autoT);autoT=null;document.getElementById('an-auto-btn').textContent='▶ Auto';}setStep(0);}
+function anFull(){setStep(EVTS.length);}
+function anAuto(){
+  if(autoT){clearInterval(autoT);autoT=null;document.getElementById('an-auto-btn').textContent='▶ Auto';return;}
+  document.getElementById('an-auto-btn').textContent='⏸ Pause';
+  autoT=setInterval(()=>{if(aidx>=EVTS.length){clearInterval(autoT);autoT=null;document.getElementById('an-auto-btn').textContent='▶ Auto';return;}setStep(aidx+1);},650);
+}
+function renderTimeline(){
+  if(!INTS.length){document.getElementById('tl-empty').style.display='block';document.getElementById('tl-body').style.display='none';return;}
+  document.getElementById('tl-empty').style.display='none';document.getElementById('tl-body').style.display='block';
+  document.getElementById('tl-n').textContent=INTS.length;document.getElementById('tl-max').textContent=RES.max;
+  document.getElementById('tl-pt').textContent=RES.bestPt!==null?'≈'+parseFloat(RES.bestPt.toFixed(2)):'—';
+  document.getElementById('tl-grp').innerHTML=RES.bestActive.map(i=>{const[f,tc]=IC[i%IC.length];return`<code style="font-size:12px;background:${f};border-radius:7px;padding:3px 10px;color:${tc};font-weight:500;">(${INTS[i][0]}, ${INTS[i][1]})</code>`;}).join('');
+  const W=590,ml=44,mr=16,bH=20,g=8,H=INTS.length*(bH+g)+52;
+  const allV=INTS.flat(),minV=Math.min(...allV),maxV=Math.max(...allV),span=maxV-minV||1;
+  const tx=v=>ml+((v-minV)/span)*(W-ml-mr);
+  let bars='',ticks='';
+  for(let i=0;i<=5;i++){const v=minV+span*i/5;const x=tx(v);ticks+=`<line x1="${x}" y1="${H-26}" x2="${x}" y2="${H-19}" stroke="#B4B2A9" stroke-width="0.5"/><text x="${x}" y="${H-6}" text-anchor="middle" font-size="10" fill="#888780">${parseFloat(v.toFixed(1))}</text>`;}
+  INTS.forEach(([a,b],i)=>{
+    const x1=tx(a),x2=tx(b),y=10+i*(bH+g),isA=RES.bestActive.includes(i);const[f,tc]=IC[i%IC.length];
+    const fill=isA?f:f.replace(/[\d.]+\)$/,'0.22)');
+    bars+=`<rect x="${x1}" y="${y}" width="${Math.max(x2-x1,3)}" height="${bH}" rx="4" fill="${fill}" stroke="${isA?tc:'#ccc'}" stroke-width="${isA?1.8:.5}"/><text x="${(x1+x2)/2}" y="${y+bH/2+4}" text-anchor="middle" font-size="10" fill="${isA?tc:'#bbb'}" font-weight="${isA?'500':'400'}">i${i}(${a},${b})</text>`;
+  });
+  let bl='';
+  if(RES.bestPt!==null){const bx=tx(RES.bestPt);bl=`<line x1="${bx}" y1="5" x2="${bx}" y2="${H-29}" stroke="#639922" stroke-width="1.5" stroke-dasharray="4,3"/><circle cx="${bx}" cy="5" r="3.5" fill="#639922"/><text x="${bx+5}" y="14" font-size="10" fill="#27500A" font-weight="500">x≈${parseFloat(RES.bestPt.toFixed(2))}</text>`;}
+  document.getElementById('tl-svg').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible;">${bars}<line x1="${ml}" y1="${H-28}" x2="${W-mr+4}" y2="${H-28}" stroke="#B4B2A9" stroke-width=".5"/>${ticks}${bl}</svg>`;
+}
+function buildChart(){
+  if(cxBuilt)return;cxBuilt=true;
+  const ns=[],nl=[],n2=[];
+  for(let n=1;n<=400;n+=8){ns.push(n);nl.push(Math.round(n*Math.log2(n)));n2.push(n*n);}
+  new Chart(document.getElementById('cx-chart'),{type:'line',data:{labels:ns,datasets:[{label:'O(n log n)',data:nl,borderColor:'#639922',backgroundColor:'rgba(99,153,34,.07)',borderWidth:2.2,pointRadius:0,fill:true,tension:.35},{label:'O(n²)',data:n2,borderColor:'#534AB7',backgroundColor:'rgba(83,74,183,.06)',borderWidth:2.2,pointRadius:0,fill:true,tension:.35,borderDash:[6,3]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'n (intervals)',font:{size:10}},ticks:{maxTicksLimit:7,font:{size:10}}},y:{title:{display:true,text:'operations',font:{size:10}},ticks:{callback:v=>v>=1000?Math.round(v/1000)+'k':v,font:{size:10}}}}}});
+}
+loadExample();runAll();
+</script>
